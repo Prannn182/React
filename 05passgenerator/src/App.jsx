@@ -1,4 +1,4 @@
-import { useState,useCallback,useEffect } from 'react'
+import { useState,useCallback,useEffect,useRef } from 'react'
 
 import './App.css'
 
@@ -8,6 +8,9 @@ function App() {
   const [length, setLength] = useState(8)
   const [numbers, setNumbers] = useState(false)
   const [characters, setCharacters] = useState(false)
+
+//useRef hook
+const passRef=useRef(null)
 
   const passGenerator=()=>{
     let pass=""
@@ -21,7 +24,10 @@ function App() {
     setPassword(pass)
 
   }
-
+  const copyPassword=useCallback(()=>{
+    passRef.current?.select()
+      window.navigator.clipboard.writeText(password)
+  },[password])
     useEffect(()=>{
       passGenerator()
     },[length,numbers,characters])
@@ -33,8 +39,12 @@ function App() {
      <div className='flex shadow-lg rounded-lg overflow-hidden mb-4'>
       <input type="text" value={password} className="bg-amber-50 
       w-full outline-none py-2 px-2 text-zinc-700" 
-      readOnly placeholder='Password' />
-      <button className="bg-blue-500 text-white py-2 px-4 rounded-lg">
+      readOnly 
+      ref={passRef}
+      placeholder='Password' />
+
+      <button  onClick={copyPassword}
+      className="bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-700">
         Copy
       </button>
 
